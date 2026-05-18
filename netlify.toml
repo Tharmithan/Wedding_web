@@ -3,6 +3,11 @@
   command = ""
 
 [[redirects]]
+  from = "/code.html"
+  to = "/index.html"
+  status = 301
+
+[[redirects]]
   from = "/"
-  to = "/code.html"
+  to = "/index.html"
   status = 200
