@@ -45,6 +45,7 @@
     const openBtn = document.getElementById('open-btn');
     const doorLeft = overlay && overlay.querySelector('.door-left');
     const doorRight = overlay && overlay.querySelector('.door-right');
+    const curtainTie = overlay && overlay.querySelector('.door-divider');
     toggleMusic();
     if (openBtn) openBtn.style.display = 'none';
     const afterDoors = () => {
@@ -52,9 +53,9 @@
       if (main) main.classList.add('visible');
       if (overlay) overlay.style.pointerEvents = 'none';
       if (typeof gsap !== 'undefined' && !prefersReducedMotion && main) {
-        gsap.fromTo(main, { opacity: 0 }, { opacity: 1, duration: 1.2, ease: 'power2.out', delay: 0.35 });
+        gsap.fromTo(main, { opacity: 0 }, { opacity: 1, duration: 1.2, ease: 'power2.out', delay: 0.2 });
       }
-      const wait = prefersReducedMotion ? 80 : 2500;
+      const wait = prefersReducedMotion ? 80 : 2600;
       setTimeout(() => {
         if (overlay) overlay.style.display = 'none';
         initAll();
@@ -64,10 +65,21 @@
     if (typeof gsap !== 'undefined' && !prefersReducedMotion && doorLeft && doorRight) {
       doorLeft.style.transition = 'none';
       doorRight.style.transition = 'none';
-      gsap.set([doorLeft, doorRight], { transformPerspective: 1400 });
+      gsap.set([doorLeft, doorRight], { clearProps: 'transform' });
       const tl = gsap.timeline({ onComplete: afterDoors });
-      tl.to(doorLeft, { rotationY: -100, duration: 2, ease: 'power2.inOut', transformOrigin: 'left center' }, 0);
-      tl.to(doorRight, { rotationY: 100, duration: 2, ease: 'power2.inOut', transformOrigin: 'right center' }, 0);
+      if (curtainTie) {
+        tl.to(curtainTie, { opacity: 0, duration: 0.35, ease: 'power2.out' }, 0);
+      }
+      tl.to(
+        doorLeft,
+        { xPercent: -100, duration: 2.4, ease: 'power3.inOut' },
+        0
+      );
+      tl.to(
+        doorRight,
+        { xPercent: 100, duration: 2.4, ease: 'power3.inOut' },
+        0
+      );
     } else {
       afterDoors();
     }

@@ -38,51 +38,89 @@
       color: var(--gold-deep)
     }
 
-    /* ── DOOR OVERLAY ── */
+    /* ── CURTAIN OVERLAY ── */
     #door-overlay {
       position: fixed;
       inset: 0;
       z-index: 999;
       display: flex;
-      perspective: 1400px;
+      overflow: hidden;
       pointer-events: auto
     }
 
     .door {
       width: 50%;
       height: 100%;
-      background: #fff9f5;
-      transition: transform 2s cubic-bezier(.77, 0, .18, 1);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      position: relative
+      position: relative;
+      will-change: transform;
+      transition: transform 2.4s cubic-bezier(0.65, 0, 0.35, 1);
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #f3e6d8 0px,
+          #fff9f5 14px,
+          #f8efe6 28px,
+          #fffdf8 42px
+        );
     }
 
     .door::before {
       content: '';
       position: absolute;
-      inset: 12px;
-      border: 1px solid var(--border)
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 253, 248, 0.5) 0%,
+        transparent 18%,
+        transparent 82%,
+        rgba(181, 140, 47, 0.06) 100%
+      );
+      pointer-events: none
+    }
+
+    .door::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 28px;
+      pointer-events: none
     }
 
     .door-left {
-      transform-origin: left center;
-      border-right: 1px solid var(--gold-light)
+      border-right: 1px solid rgba(201, 169, 110, 0.35);
+      box-shadow: inset -12px 0 32px rgba(142, 111, 36, 0.08)
+    }
+
+    .door-left::after {
+      right: 0;
+      background: linear-gradient(to left, rgba(44, 37, 29, 0.12), transparent)
     }
 
     .door-right {
-      transform-origin: right center;
-      border-left: 1px solid var(--gold-light)
+      border-left: 1px solid rgba(201, 169, 110, 0.35);
+      box-shadow: inset 12px 0 32px rgba(142, 111, 36, 0.08)
+    }
+
+    .door-right::after {
+      left: 0;
+      background: linear-gradient(to right, rgba(44, 37, 29, 0.12), transparent)
     }
 
     .door-open .door-left {
-      transform: rotateY(-100deg)
+      transform: translateX(-100%)
     }
 
     .door-open .door-right {
-      transform: rotateY(100deg)
+      transform: translateX(100%)
+    }
+
+    .door-open .door-divider {
+      opacity: 0
     }
 
     .door-floral {
@@ -124,12 +162,24 @@
     }
 
     .door-divider {
-      width: 1px;
+      width: 6px;
       height: 100%;
-      background: linear-gradient(to bottom, transparent, var(--gold-light) 30%, var(--gold-light) 70%, transparent);
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        var(--gold-mid) 12%,
+        var(--gold-deep) 50%,
+        var(--gold-mid) 88%,
+        transparent 100%
+      );
       position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
       pointer-events: none;
-      z-index: 1000
+      z-index: 1000;
+      opacity: 0.85;
+      transition: opacity 0.5s ease;
+      box-shadow: 0 0 20px rgba(181, 140, 47, 0.25)
     }
 
     /* ── OPEN BUTTON ── */
@@ -1069,10 +1119,14 @@
         transition: none;
       }
 
-      .door-open .door-left,
+      .door-open .door-left {
+        transform: translateX(-100%);
+        opacity: 0
+      }
+
       .door-open .door-right {
-        transform: none;
-        opacity: 0;
+        transform: translateX(100%);
+        opacity: 0
       }
 
       #open-btn {
