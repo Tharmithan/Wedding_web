@@ -182,37 +182,74 @@
       box-shadow: 0 0 20px rgba(181, 140, 47, 0.25)
     }
 
-    /* ── OPEN BUTTON ── */
+    /* ── OPEN BUTTON (HEART) ── */
     #open-btn {
       position: absolute;
-      bottom: 14%;
+      bottom: 12%;
       left: 50%;
       transform: translateX(-50%);
-      background: linear-gradient(135deg, var(--gold-deep), var(--gold-dark));
+      background: none;
       border: none;
-      color: white;
-      font-family: 'Jost', serif;
-      font-size: .75rem;
-      letter-spacing: .25em;
-      padding: 15px 45px;
+      padding: 0;
       cursor: pointer;
-      transition: all .3s;
-      white-space: nowrap;
       z-index: 1001;
-      border-radius: 30px;
-      box-shadow: 0 10px 30px rgba(201, 133, 122, 0.3);
       animation: pulseBtn 2s infinite ease-in-out;
+    }
+
+    .open-btn-heart-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: clamp(110px, 22vw, 140px);
+      height: clamp(100px, 20vw, 126px);
+    }
+
+    .open-btn-heart-icon {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 10px 28px rgba(201, 133, 122, 0.4));
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .open-btn-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Jost', sans-serif;
+      font-size: clamp(0.5rem, 2vw, 0.58rem);
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      color: #fff;
+      text-transform: uppercase;
+      line-height: 1.45;
+      padding-top: 10%;
+      text-shadow: 0 1px 8px rgba(44, 37, 29, 0.25);
+      pointer-events: none;
     }
 
     @keyframes pulseBtn {
       0%, 100% { transform: translateX(-50%) scale(1); }
-      50% { transform: translateX(-50%) scale(1.05); }
+      50% { transform: translateX(-50%) scale(1.06); }
     }
 
     #open-btn:hover {
-      transform: translateX(-50%) translateY(-3px);
-      box-shadow: 0 15px 35px rgba(201, 133, 122, 0.4);
+      transform: translateX(-50%) translateY(-4px);
       animation-play-state: paused;
+    }
+
+    #open-btn:hover .open-btn-heart-icon {
+      transform: scale(1.05);
+      filter: drop-shadow(0 14px 36px rgba(201, 133, 122, 0.55));
+    }
+
+    #open-btn:focus-visible {
+      outline: 2px solid var(--gold-mid);
+      outline-offset: 6px;
+      border-radius: 50%;
     }
 
     /* ── MAIN CONTENT ── */
@@ -1001,9 +1038,12 @@
       }
 
       #open-btn {
-        bottom: max(12%, env(safe-area-inset-bottom, 0px) + 48px);
-        padding: 16px 36px;
-        font-size: 0.7rem;
+        bottom: max(10%, env(safe-area-inset-bottom, 0px) + 40px);
+      }
+
+      .open-btn-heart-wrap {
+        width: 100px;
+        height: 92px;
       }
 
       .qr-container {
