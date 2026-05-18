@@ -36,52 +36,73 @@
     }
   }
 
-  // ── DOOR ──
+  // ── CURTAIN ──
   function openDoors() {
     if (doorsOpened) return;
     doorsOpened = true;
+
     const overlay = document.getElementById('door-overlay');
     const main = document.getElementById('main');
     const openBtn = document.getElementById('open-btn');
     const doorLeft = overlay && overlay.querySelector('.door-left');
     const doorRight = overlay && overlay.querySelector('.door-right');
     const curtainTie = overlay && overlay.querySelector('.door-divider');
+    const curtainDur = prefersReducedMotion ? 0.01 : 1.65;
+
     toggleMusic();
-    if (openBtn) openBtn.style.display = 'none';
-    const afterDoors = () => {
-      if (overlay) overlay.classList.add('door-open');
-      if (main) main.classList.add('visible');
-      if (overlay) overlay.style.pointerEvents = 'none';
-      if (typeof gsap !== 'undefined' && !prefersReducedMotion && main) {
-        gsap.fromTo(main, { opacity: 0 }, { opacity: 1, duration: 1.2, ease: 'power2.out', delay: 0.2 });
+
+    const revealContent = () => {
+      if (main) {
+        main.classList.add('visible');
+        if (typeof gsap !== 'undefined') main.style.transition = 'none';
       }
-      const wait = prefersReducedMotion ? 80 : 2600;
-      setTimeout(() => {
-        if (overlay) overlay.style.display = 'none';
-        initAll();
-        if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
-      }, wait);
+      if (overlay) overlay.style.pointerEvents = 'none';
     };
-    if (typeof gsap !== 'undefined' && !prefersReducedMotion && doorLeft && doorRight) {
+
+    const hideOverlay = () => {
+      if (overlay) {
+        overlay.classList.add('door-open');
+        overlay.style.display = 'none';
+      }
+      initAll();
+      if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+    };
+
+    if (prefersReducedMotion) {
+      if (openBtn) openBtn.style.display = 'none';
+      revealContent();
+      hideOverlay();
+      return;
+    }
+
+    if (typeof gsap !== 'undefined' && doorLeft && doorRight) {
       doorLeft.style.transition = 'none';
       doorRight.style.transition = 'none';
-      gsap.set([doorLeft, doorRight], { clearProps: 'transform' });
-      const tl = gsap.timeline({ onComplete: afterDoors });
-      if (curtainTie) {
-        tl.to(curtainTie, { opacity: 0, duration: 0.35, ease: 'power2.out' }, 0);
+
+      const tl = gsap.timeline();
+
+      if (openBtn) {
+        tl.to(openBtn, { scale: 0, opacity: 0, duration: 0.3, ease: 'back.in(2)' }, 0);
       }
-      tl.to(
-        doorLeft,
-        { xPercent: -100, duration: 2.4, ease: 'power3.inOut' },
-        0
-      );
-      tl.to(
-        doorRight,
-        { xPercent: 100, duration: 2.4, ease: 'power3.inOut' },
-        0
-      );
+      if (curtainTie) {
+        tl.to(curtainTie, { opacity: 0, duration: 0.2, ease: 'power2.out' }, 0);
+      }
+
+      tl.to(doorLeft, { xPercent: -100, duration: curtainDur, ease: 'power3.inOut' }, 0.05);
+      tl.to(doorRight, { xPercent: 100, duration: curtainDur, ease: 'power3.inOut' }, 0.05);
+
+      if (main) {
+        gsap.set(main, { opacity: 0 });
+        tl.to(main, { opacity: 1, duration: 0.5, ease: 'power2.out' }, 0.08);
+      }
+
+      tl.call(revealContent, null, 0.08);
+      tl.call(hideOverlay, null, curtainDur + 0.12);
     } else {
-      afterDoors();
+      if (openBtn) openBtn.style.display = 'none';
+      if (overlay) overlay.classList.add('door-open');
+      revealContent();
+      setTimeout(hideOverlay, 1750);
     }
   }
   function initAll() {

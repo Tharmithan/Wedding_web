@@ -61,18 +61,44 @@
     </div>
     <button id="open-btn" type="button" aria-label="Open invitation">
       <span class="open-btn-heart-wrap">
+        <span class="open-btn-glow" aria-hidden="true"></span>
+        <span class="open-btn-ring" aria-hidden="true"></span>
+        <span class="open-btn-sparkles" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </span>
+        <span class="open-btn-shine" aria-hidden="true"></span>
         <svg class="open-btn-heart-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
             <linearGradient id="heart-btn-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#dba898" />
-              <stop offset="45%" stop-color="#c9857a" />
-              <stop offset="100%" stop-color="#b58c2f" />
+              <stop offset="0%" stop-color="#f4d4c8" />
+              <stop offset="35%" stop-color="#e8a898" />
+              <stop offset="70%" stop-color="#c9857a" />
+              <stop offset="100%" stop-color="#a67c2e" />
             </linearGradient>
+            <radialGradient id="heart-btn-highlight" cx="35%" cy="28%" r="55%">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.55)" />
+              <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+            </radialGradient>
+            <filter id="heart-btn-glow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="1.2" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
           </defs>
-          <path fill="url(#heart-btn-grad)"
+          <path class="heart-fill" filter="url(#heart-btn-glow)" fill="url(#heart-btn-grad)"
+            d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          <path fill="url(#heart-btn-highlight)"
+            d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+            opacity="0.85" />
+          <path class="heart-stroke" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="0.35"
             d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
         </svg>
-        <span class="open-btn-label">OPEN<br>INVITATION</span>
+        <span class="open-btn-label">
+          <span class="open-btn-hint">tap to open</span>
+          <span class="open-btn-text">OPEN<br>INVITATION</span>
+        </span>
       </span>
     </button>
   </div>
@@ -256,28 +282,40 @@
         </div>
         <div class="gallery-track">
           <div class="gallery-item zoom-in">
-            <div class="gallery-inner"><span style="font-size:3rem; opacity: 0.5;">📖</span></div>
-            <div class="gallery-overlay"><span>First Meeting</span></div>
-          </div>
-          <div class="gallery-item zoom-in">
-            <div class="gallery-inner"><span style="font-size:3rem; opacity: 0.5;">☕</span></div>
+            <div class="gallery-inner">
+              <img class="gallery-photo" src="images/gallery/1.jpg" alt="Sanjay and Sharalin" loading="lazy" decoding="async" />
+            </div>
             <div class="gallery-overlay"><span>Together</span></div>
           </div>
           <div class="gallery-item zoom-in">
-            <div class="gallery-inner"><span style="font-size:3rem; opacity: 0.5;">🏔️</span></div>
-            <div class="gallery-overlay"><span>Adventures</span></div>
+            <div class="gallery-inner">
+              <img class="gallery-photo" src="images/gallery/2.jpg" alt="Couple memory" loading="lazy" decoding="async" />
+            </div>
+            <div class="gallery-overlay"><span>Our Story</span></div>
           </div>
           <div class="gallery-item zoom-in">
-            <div class="gallery-inner"><span style="font-size:3rem; opacity: 0.5;">💍</span></div>
-            <div class="gallery-overlay"><span>The Proposal</span></div>
+            <div class="gallery-inner">
+              <img class="gallery-photo" src="images/gallery/3.jpg" alt="Special moment" loading="lazy" decoding="async" />
+            </div>
+            <div class="gallery-overlay"><span>Cherished</span></div>
           </div>
           <div class="gallery-item zoom-in">
-            <div class="gallery-inner"><span style="font-size:3rem; opacity: 0.5;">🥂</span></div>
-            <div class="gallery-overlay"><span>Engagement</span></div>
+            <div class="gallery-inner">
+              <img class="gallery-photo" src="images/gallery/4.jpg" alt="Wedding memory" loading="lazy" decoding="async" />
+            </div>
+            <div class="gallery-overlay"><span>Love</span></div>
           </div>
           <div class="gallery-item zoom-in">
-            <div class="gallery-inner"><span style="font-size:3rem; opacity: 0.5;">🏠</span></div>
-            <div class="gallery-overlay"><span>Our Home</span></div>
+            <div class="gallery-inner">
+              <img class="gallery-photo" src="images/gallery/5.jpg" alt="Celebration" loading="lazy" decoding="async" />
+            </div>
+            <div class="gallery-overlay"><span>Joy</span></div>
+          </div>
+          <div class="gallery-item zoom-in">
+            <div class="gallery-inner">
+              <img class="gallery-photo" src="images/gallery/6.jpg" alt="Happy together" loading="lazy" decoding="async" />
+            </div>
+            <div class="gallery-overlay"><span>Forever</span></div>
           </div>
         </div>
       </div>

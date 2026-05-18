@@ -57,7 +57,7 @@
       overflow: hidden;
       position: relative;
       will-change: transform;
-      transition: transform 2.4s cubic-bezier(0.65, 0, 0.35, 1);
+      transition: transform 1.65s cubic-bezier(0.65, 0, 0.35, 1);
       background:
         repeating-linear-gradient(
           90deg,
@@ -193,7 +193,7 @@
       padding: 0;
       cursor: pointer;
       z-index: 1001;
-      animation: pulseBtn 2s infinite ease-in-out;
+      animation: heartFloat 3s ease-in-out infinite;
     }
 
     .open-btn-heart-wrap {
@@ -201,15 +201,77 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      width: clamp(110px, 22vw, 140px);
-      height: clamp(100px, 20vw, 126px);
+      width: clamp(118px, 24vw, 152px);
+      height: clamp(108px, 22vw, 136px);
+      animation: heartBeat 2.4s ease-in-out infinite;
+    }
+
+    .open-btn-glow {
+      position: absolute;
+      inset: -18%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232, 168, 152, 0.45) 0%, rgba(201, 133, 122, 0.15) 45%, transparent 72%);
+      animation: heartGlowPulse 2.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .open-btn-ring {
+      position: absolute;
+      inset: -6%;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 0 0 1px rgba(181, 140, 47, 0.2), inset 0 0 20px rgba(255, 255, 255, 0.15);
+      animation: heartRingSpin 12s linear infinite;
+      pointer-events: none;
+    }
+
+    .open-btn-sparkles {
+      position: absolute;
+      inset: -8%;
+      pointer-events: none;
+    }
+
+    .open-btn-sparkles i {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(255, 248, 240, 0.9);
+      box-shadow: 0 0 6px rgba(255, 220, 200, 0.9);
+      animation: sparkleFloat 3s ease-in-out infinite;
+    }
+
+    .open-btn-sparkles i:nth-child(1) { top: 8%; left: 18%; animation-delay: 0s; }
+    .open-btn-sparkles i:nth-child(2) { top: 22%; right: 12%; animation-delay: 0.5s; }
+    .open-btn-sparkles i:nth-child(3) { bottom: 28%; left: 8%; animation-delay: 1s; }
+    .open-btn-sparkles i:nth-child(4) { bottom: 12%; right: 20%; animation-delay: 1.5s; }
+    .open-btn-sparkles i:nth-child(5) { top: 42%; left: 4%; animation-delay: 0.8s; width: 3px; height: 3px; }
+    .open-btn-sparkles i:nth-child(6) { top: 55%; right: 6%; animation-delay: 1.2s; width: 3px; height: 3px; }
+
+    .open-btn-shine {
+      position: absolute;
+      inset: 8% 12%;
+      overflow: hidden;
+      pointer-events: none;
+      clip-path: path('M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z');
+    }
+
+    .open-btn-shine::after {
+      content: '';
+      position: absolute;
+      top: -30%;
+      left: -80%;
+      width: 55%;
+      height: 160%;
+      background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+      animation: heartShineSweep 3.5s ease-in-out infinite;
     }
 
     .open-btn-heart-icon {
       width: 100%;
       height: 100%;
-      filter: drop-shadow(0 10px 28px rgba(201, 133, 122, 0.4));
-      transition: transform 0.35s ease, filter 0.35s ease;
+      filter: drop-shadow(0 12px 32px rgba(201, 133, 122, 0.45));
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.4s ease;
     }
 
     .open-btn-label {
@@ -219,43 +281,94 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-family: 'Jost', sans-serif;
-      font-size: clamp(0.5rem, 2vw, 0.58rem);
-      font-weight: 500;
-      letter-spacing: 0.2em;
-      color: #fff;
-      text-transform: uppercase;
-      line-height: 1.45;
-      padding-top: 10%;
-      text-shadow: 0 1px 8px rgba(44, 37, 29, 0.25);
+      gap: 2px;
+      padding-top: 8%;
       pointer-events: none;
     }
 
-    @keyframes pulseBtn {
-      0%, 100% { transform: translateX(-50%) scale(1); }
-      50% { transform: translateX(-50%) scale(1.06); }
+    .open-btn-hint {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(0.85rem, 3.2vw, 1rem);
+      color: rgba(255, 255, 255, 0.95);
+      letter-spacing: 0.02em;
+      text-shadow: 0 1px 6px rgba(44, 37, 29, 0.2);
+      animation: hintFade 2.4s ease-in-out infinite;
+    }
+
+    .open-btn-text {
+      font-family: 'Jost', sans-serif;
+      font-size: clamp(0.48rem, 1.8vw, 0.56rem);
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      color: #fff;
+      text-transform: uppercase;
+      line-height: 1.4;
+      text-shadow: 0 1px 10px rgba(44, 37, 29, 0.3);
+    }
+
+    @keyframes heartFloat {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-8px); }
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.06); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.04); }
+      60% { transform: scale(1); }
+    }
+
+    @keyframes heartGlowPulse {
+      0%, 100% { opacity: 0.6; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    @keyframes heartRingSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes sparkleFloat {
+      0%, 100% { opacity: 0.2; transform: scale(0.6) translateY(0); }
+      50% { opacity: 1; transform: scale(1.2) translateY(-6px); }
+    }
+
+    @keyframes heartShineSweep {
+      0%, 100% { transform: translateX(0); opacity: 0; }
+      40% { opacity: 1; }
+      60% { transform: translateX(280%); opacity: 0; }
+    }
+
+    @keyframes hintFade {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
     }
 
     #open-btn:hover {
-      transform: translateX(-50%) translateY(-4px);
       animation-play-state: paused;
+      transform: translateX(-50%) translateY(-6px);
+    }
+
+    #open-btn:hover .open-btn-heart-wrap {
+      animation-play-state: paused;
+      transform: scale(1.08);
     }
 
     #open-btn:hover .open-btn-heart-icon {
-      transform: scale(1.05);
-      filter: drop-shadow(0 14px 36px rgba(201, 133, 122, 0.55));
+      filter: drop-shadow(0 16px 40px rgba(201, 133, 122, 0.6));
     }
 
     #open-btn:focus-visible {
       outline: 2px solid var(--gold-mid);
-      outline-offset: 6px;
+      outline-offset: 8px;
       border-radius: 50%;
     }
 
     /* ── MAIN CONTENT ── */
     #main {
       opacity: 0;
-      transition: opacity 1.2s ease .4s
+      transition: opacity 0.45s ease
     }
 
     #main.visible {
@@ -704,7 +817,21 @@
       height: 100%;
       display: flex;
       align-items: center;
-      justify-content: center
+      justify-content: center;
+      overflow: hidden
+    }
+
+    .gallery-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)
+    }
+
+    .gallery-item:hover .gallery-photo {
+      transform: scale(1.06)
     }
 
     .gallery-overlay {
@@ -727,12 +854,10 @@
 
     .gallery-item:nth-child(1) {
       grid-column: span 2;
-      background: linear-gradient(135deg, #dba898, #c9857a);
     }
 
     .gallery-item:nth-child(3) {
       grid-row: span 2;
-      background: linear-gradient(135deg, #c9a96e, #b8955a);
     }
 
     /* ── SCRATCH ── */
@@ -1169,7 +1294,13 @@
         opacity: 0
       }
 
-      #open-btn {
+      #open-btn,
+      .open-btn-heart-wrap,
+      .open-btn-glow,
+      .open-btn-ring,
+      .open-btn-sparkles i,
+      .open-btn-shine::after,
+      .open-btn-hint {
         animation: none;
       }
 
